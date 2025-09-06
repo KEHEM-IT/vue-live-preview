@@ -1,4 +1,4 @@
-import * as express from 'express';
+import express from 'express';
 import * as http from 'http';
 import * as WebSocket from 'ws';
 import * as fs from 'fs';
@@ -21,7 +21,7 @@ export class PreviewServer {
     private setupMiddleware() {
         this.app.use(express.json());
         this.app.use(express.static(path.join(__dirname, 'public')));
-
+        
         // CORS middleware
         this.app.use((req, res, next) => {
             res.header('Access-Control-Allow-Origin', '*');
@@ -45,7 +45,7 @@ export class PreviewServer {
                 const compiled = this.compileVueComponent(source, filename);
                 res.json({ success: true, compiled });
             } catch (error) {
-                res.json({ success: false, error: error.message });
+                res.json({ success: false, error: error });
             }
         });
 
@@ -63,7 +63,7 @@ export class PreviewServer {
 
             const componentSource = fs.readFileSync(componentPath, 'utf-8');
             const componentName = path.basename(componentPath, '.vue');
-
+            
             const previewHtml = this.generatePreviewHTML(componentSource, componentName);
             res.send(previewHtml);
         } catch (error) {
@@ -102,7 +102,7 @@ export class PreviewServer {
         // Process styles
         if (descriptor.styles && descriptor.styles.length > 0) {
             compiledStyle = descriptor.styles
-                .map(style => style.content)
+                .map((style: any) => style.content)
                 .join('\n');
         }
 
@@ -391,11 +391,11 @@ export class PreviewServer {
 
         // Setup WebSocket server
         this.wss = new WebSocket.Server({ server: this.server, path: '/ws' });
-
+        
         this.wss.on('connection', (ws: WebSocket) => {
             console.log('WebSocket client connected');
             this.clients.add(ws);
-
+            
             ws.on('close', () => {
                 this.clients.delete(ws);
                 console.log('WebSocket client disconnected');
@@ -408,12 +408,12 @@ export class PreviewServer {
             this.server.close();
             this.server = null;
         }
-
+        
         if (this.wss) {
             this.wss.close();
             this.wss = null;
         }
-
+        
         this.clients.clear();
         console.log('Preview server stopped');
     }

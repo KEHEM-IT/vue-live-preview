@@ -2,7 +2,8 @@
   "name": "vue-live-preview",
   "displayName": "Vue Live Preview",
   "description": "Live preview and reactivity inspector for Vue/Nuxt components",
-  "version": "0.0.1",
+  "version": "1.0.1",
+  "publisher": "KEHEMIT",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -96,7 +97,7 @@
     "watch": "tsc -watch -p ./"
   },
   "devDependencies": {
-    "@types/express": "^5.0.3",
+    "@types/express": "^4.17.23",
     "@types/node": "16.x",
     "@types/vscode": "^1.74.0",
     "@types/ws": "^8.18.1",
@@ -109,5 +110,14 @@
     "express": "^4.18.2",
     "vue": "^3.3.0",
     "ws": "^8.13.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KEHEM-IT/vue-live-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KEHEM-IT/vue-live-preview/issues"
+  },
+  "homepage": "https://github.com/KEHEM-IT/vue-live-preview#readme",
+  "icon": "images/icon.png"
 }
