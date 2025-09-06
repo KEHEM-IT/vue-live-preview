@@ -1,0 +1,113 @@
+{
+  "name": "vue-live-preview",
+  "displayName": "Vue Live Preview",
+  "description": "Live preview and reactivity inspector for Vue/Nuxt components",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onLanguage:vue",
+    "onLanguage:typescript",
+    "onLanguage:javascript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vueLivePreview.openPreview",
+        "title": "Open Live Preview",
+        "category": "Vue Live Preview"
+      },
+      {
+        "command": "vueLivePreview.refreshPreview",
+        "title": "Refresh Preview",
+        "category": "Vue Live Preview"
+      },
+      {
+        "command": "vueLivePreview.toggleReactivityInspector",
+        "title": "Toggle Reactivity Inspector",
+        "category": "Vue Live Preview"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "vueLivePreview",
+          "name": "Vue Live Preview",
+          "when": "resourceExtname == .vue"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "vueLivePreviewPanel",
+          "title": "Vue Live Preview",
+          "icon": "$(preview)"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "vueLivePreview.openPreview",
+          "when": "resourceExtname == .vue",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "vueLivePreview.openPreview",
+          "when": "resourceExtname == .vue",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Vue Live Preview",
+      "properties": {
+        "vueLivePreview.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh preview on file changes"
+        },
+        "vueLivePreview.showReactivityInspector": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show reactivity inspector panel"
+        },
+        "vueLivePreview.previewPort": {
+          "type": "number",
+          "default": 3333,
+          "description": "Port for preview server"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "@vue/compiler-sfc": "^3.3.0",
+    "@vue/server-renderer": "^3.3.0",
+    "chokidar": "^3.5.3",
+    "express": "^4.18.2",
+    "vue": "^3.3.0",
+    "ws": "^8.13.0"
+  }
+}
